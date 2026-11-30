@@ -13,6 +13,8 @@ import commentRoutes from "./routes/commentRoutes.js";
 import aiRoutes from "./routes/aiRoutes.js"
 import moodRoutes from "./routes/moodRoutes.js"
 import chatRoutes from "./routes/chatRoutes.js"
+import sosRoutes from "./routes/sosRoutes.js"
+import journalRoutes from "./routes/journalRoutes.js"
 
 import setupChatSocket from "./sockets/chatSocket.js";
 
@@ -78,6 +80,15 @@ app.use(
   chatRoutes
 );
 
+app.use(
+  "/api/sos",
+  sosRoutes
+);
+
+app.use(
+  "/api/journal",
+  journalRoutes
+);
 
 setupChatSocket(io);
 
